@@ -980,7 +980,10 @@ def chat_completion(
 
     # Build completion parameters based on model type
     if is_thinking_model:
-        if model.startswith(("gpt-6.1-terra", "gpt-6.2-sol")) and reasoning_effort == "minimal":
+        if (
+            model.startswith(("gpt-6.1-terra", "gpt-6.2-sol"))
+            and reasoning_effort == "minimal"
+        ):
             reasoning_effort = "low"
         # Thinking models don't support temperature but do support reasoning_effort
         if json_mode:
