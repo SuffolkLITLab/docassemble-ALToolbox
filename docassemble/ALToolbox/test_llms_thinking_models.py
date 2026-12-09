@@ -75,7 +75,7 @@ class TestChatCompletionParameters(unittest.TestCase):
         self.assertIn("reasoning_effort", sent)
 
     def test_replacement_models_use_low_for_minimal(self):
-        for model in ["gpt-6.1-terra", "gpt-6.2-sol"]:
+        for model in ["gpt-6-luna", "gpt-6.1-terra", "gpt-6.2-sol"]:
             with self.subTest(model=model):
                 sent = self._sent(model, reasoning_effort="minimal")
                 self.assertEqual(sent["reasoning_effort"], "low")

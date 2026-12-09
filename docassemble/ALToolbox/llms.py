@@ -143,8 +143,9 @@ always_reserved_names = set(
 
 DEFAULT_MODEL_SETS: Dict[str, List[List[str]]] = {
     "small": [
+        ["gpt-6-luna"],
         ["gpt-5.6-luna"],
-        ["gpt-5-nano", "gpt-4.1-nano", "gpt-4o-mini"],
+        ["gpt-4.1-nano", "gpt-4o-mini"],
         ["o4-mini", "o3-mini", "gpt-4o-mini"],
         ["claude-3-5-haiku", "claude-3-haiku"],
         ["gemini-2.5-flash-lite", "gemini-2.5-flash"],
@@ -166,7 +167,7 @@ DEFAULT_MODEL_SETS: Dict[str, List[List[str]]] = {
 }
 
 MODEL_TYPE_FALLBACKS = {
-    "small": "gpt-5-nano",
+    "small": "gpt-6-luna",
     "medium": "gpt-6.1-terra",
     "large": "gpt-6.2-sol",
 }
@@ -528,13 +529,13 @@ def get_default_model(
 
     ```yaml
     open ai:
-        default model: gpt-5-nano
+        default model: gpt-6-luna
     ```
 
     or alternatively:
 
     ```yaml
-    openai default model: gpt-5-nano
+    openai default model: gpt-6-luna
     ```
 
     Args:
@@ -981,7 +982,7 @@ def chat_completion(
     # Build completion parameters based on model type
     if is_thinking_model:
         if (
-            model.startswith(("gpt-6.1-terra", "gpt-6.2-sol"))
+            model.startswith(("gpt-6-luna", "gpt-6.1-terra", "gpt-6.2-sol"))
             and reasoning_effort == "minimal"
         ):
             reasoning_effort = "low"
@@ -2467,7 +2468,7 @@ class GoalOrientedQuestionList(DAList):
         initial_draft_response (str, optional): Open-ended response for structured initial questions
         initial_question (str): The original question posed in the interview
         use_structured_initial_question (bool): If True, generate structured fields for initial question. Defaults to False.
-        model (str): The model to use for the OpenAI API. Defaults to "gpt-5-nano".
+        model (str): The model to use for the OpenAI API. Defaults to "gpt-6-luna".
         llm_assumed_role (str): The role for the LLM to assume. Defaults to "legal aid intake worker".
         user_assumed_role (str): The role for the user to assume. Defaults to "applicant for legal help".
         user_language (str): The language of the user that the questions should be written in, in addition to English. Uses ISO 639-1 two-letter codes or ISO 639-3 three-letter codes. Defaults to "en".

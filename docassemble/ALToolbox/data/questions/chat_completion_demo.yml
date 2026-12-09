@@ -26,7 +26,7 @@ code: |
     first_small_model = configured_default_model
   else:
     openai_model_choices = [
-      "gpt-5-nano",
+      "gpt-6-luna",
       "gpt-5-mini",
       "gpt-5",
       "gpt-4o-mini",
@@ -34,7 +34,7 @@ code: |
     ]
     if configured_default_model and configured_default_model not in openai_model_choices:
       openai_model_choices = [configured_default_model] + openai_model_choices
-    first_small_model = configured_default_model or "gpt-5-nano"
+    first_small_model = configured_default_model or "gpt-6-luna"
 
   if openai_model_choices:
     system_message

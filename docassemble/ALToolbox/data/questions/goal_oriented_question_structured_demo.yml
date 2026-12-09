@@ -106,7 +106,7 @@ fields:
     datatype: radio
     choices:
       - gpt-4.1-nano
-      - gpt-5-nano
+      - gpt-6-luna
       - gpt-5-mini
 ---
 id: block_at_line_105
