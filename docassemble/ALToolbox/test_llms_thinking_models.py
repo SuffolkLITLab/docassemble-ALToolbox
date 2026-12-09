@@ -52,7 +52,7 @@ class TestIsThinkingModel(unittest.TestCase):
 
 
 class TestChatCompletionParameters(unittest.TestCase):
-    def _sent(self, model):
+    def _sent(self, model, **kwargs):
         llms = _llms()
         fake = MagicMock()
         choice = MagicMock()
@@ -65,6 +65,7 @@ class TestChatCompletionParameters(unittest.TestCase):
                 system_message="be brief",
                 user_message="hello",
                 skip_moderation=True,
+                **kwargs,
             )
         return fake.chat.completions.create.call_args.kwargs
 
@@ -72,6 +73,13 @@ class TestChatCompletionParameters(unittest.TestCase):
         sent = self._sent("gpt-6-luna")
         self.assertNotIn("temperature", sent)
         self.assertIn("reasoning_effort", sent)
+
+    def test_replacement_models_use_low_for_minimal(self):
+        for model in ["gpt-6.1-terra", "gpt-6.2-sol"]:
+            with self.subTest(model=model):
+                sent = self._sent(model, reasoning_effort="minimal")
+                self.assertEqual(sent["reasoning_effort"], "low")
+                self.assertNotIn("temperature", sent)
 
     def test_gpt_4o_still_gets_its_temperature(self):
         sent = self._sent("gpt-4o")

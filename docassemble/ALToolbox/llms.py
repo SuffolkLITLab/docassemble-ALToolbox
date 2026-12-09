@@ -151,14 +151,14 @@ DEFAULT_MODEL_SETS: Dict[str, List[List[str]]] = {
     ],
     "medium": [
         ["gpt-5.6-terra"],
-        ["gpt-5-mini", "gpt-4.1-mini", "gpt-4o"],
+        ["gpt-6.1-terra", "gpt-4.1-mini", "gpt-4o"],
         ["o3", "gpt-4o"],
         ["claude-3-7-sonnet", "claude-3-5-sonnet"],
         ["gemini-2.5-flash"],
     ],
     "large": [
         ["gpt-5.6-sol"],
-        ["gpt-5", "gpt-4.1", "gpt-4o"],
+        ["gpt-6.2-sol", "gpt-4.1", "gpt-4o"],
         ["o1", "o1-preview", "gpt-4o"],
         ["claude-3-7-sonnet", "claude-3-opus"],
         ["gemini-2.5-pro"],
@@ -167,8 +167,8 @@ DEFAULT_MODEL_SETS: Dict[str, List[List[str]]] = {
 
 MODEL_TYPE_FALLBACKS = {
     "small": "gpt-5-nano",
-    "medium": "gpt-5-mini",
-    "large": "gpt-5",
+    "medium": "gpt-6.1-terra",
+    "large": "gpt-6.2-sol",
 }
 
 DEFAULT_SMALL_MODEL_KEYWORDS = [
@@ -980,6 +980,8 @@ def chat_completion(
 
     # Build completion parameters based on model type
     if is_thinking_model:
+        if model.startswith(("gpt-6.1-terra", "gpt-6.2-sol")) and reasoning_effort == "minimal":
+            reasoning_effort = "low"
         # Thinking models don't support temperature but do support reasoning_effort
         if json_mode:
             response = openai_client.chat.completions.create(  # type: ignore[call-overload]

@@ -99,8 +99,8 @@ def test_empty_keywords_do_not_match_every_model(discovery):
     "size,new,old",
     [
         ("small", "gpt-5.6-luna", "gpt-5-nano"),
-        ("medium", "gpt-5.6-terra", "gpt-5-mini"),
-        ("large", "gpt-5.6-sol", "gpt-5"),
+        ("medium", "gpt-5.6-terra", "gpt-6.1-terra"),
+        ("large", "gpt-5.6-sol", "gpt-6.2-sol"),
     ],
 )
 def test_default_preferences_and_fallbacks(discovery, size, new, old):
