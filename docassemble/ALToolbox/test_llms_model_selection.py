@@ -96,20 +96,22 @@ def test_empty_keywords_do_not_match_every_model(discovery):
 
 
 @pytest.mark.parametrize(
-    "size,new,old",
+    "size,preferred,alternative,fallback",
     [
-        ("small", "gpt-5.6-luna", "gpt-5-nano"),
-        ("medium", "gpt-5.6-terra", "gpt-5-mini"),
-        ("large", "gpt-5.6-sol", "gpt-5"),
+        ("small", "gpt-6-luna", "gpt-5.6-luna", "gpt-6-luna"),
+        ("medium", "gpt-5.6-terra", "gpt-6.1-terra", "gpt-6.1-terra"),
+        ("large", "gpt-5.6-sol", "gpt-6.2-sol", "gpt-6.2-sol"),
     ],
 )
-def test_default_preferences_and_fallbacks(discovery, size, new, old):
+def test_default_preferences_and_fallbacks(
+    discovery, size, preferred, alternative, fallback
+):
     models, _ = discovery
     for available, expected in [
-        ([old, new], new),
-        ([new], new),
-        ([old], old),
-        ([], old),
+        ([alternative, preferred], preferred),
+        ([preferred], preferred),
+        ([alternative], alternative),
+        ([], fallback),
     ]:
         models.return_value = available
         assert llms.get_default_model(size) == expected
@@ -145,7 +147,7 @@ def test_larger_tiers_do_not_fall_back_to_small(discovery, size):
 def test_default_discovery_logs_no_match_once(discovery):
     models, log = discovery
     models.return_value = ["large-only"]
-    assert llms.get_default_model() == "gpt-5-nano"
+    assert llms.get_default_model() == "gpt-6-luna"
     log.assert_called_once()
 
 

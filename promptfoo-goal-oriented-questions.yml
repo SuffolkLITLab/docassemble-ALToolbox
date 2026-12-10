@@ -38,31 +38,31 @@ prompts:
       - Prefer structured question types over open-ended ones
 
 providers:
-  - id: openai:gpt-5-nano
-    label: GPT-5 Nano (reasoning=minimal)
+  - id: openai:gpt-6-luna
+    label: GPT-6 Luna (reasoning=none)
     config:
-      reasoning_effort: minimal
+      reasoning_effort: none
 
-  - id: openai:gpt-5-nano
-    label: GPT-5 Nano (reasoning=low)
+  - id: openai:gpt-6-luna
+    label: GPT-6 Luna (reasoning=low)
     config:
       reasoning_effort: low
 
-  - id: openai:gpt-5-nano
-    label: GPT-5 Nano (reasoning=medium)
+  - id: openai:gpt-6-luna
+    label: GPT-6 Luna (reasoning=medium)
     config:
       reasoning_effort: medium
 
   - id: openai:gpt-4.1-nano
     label: GPT-4.1 Nano (default)
 
-  - id: openai:gpt-5-mini
-    label: GPT-5 Mini (reasoning=minimal)
+  - id: openai:gpt-6.1-terra
+    label: GPT-6.1 Terra (reasoning=none)
     config:
-      reasoning_effort: minimal
+      reasoning_effort: none
 
-  - id: openai:gpt-5-mini
-    label: GPT-5 Mini (reasoning=low)
+  - id: openai:gpt-6.1-terra
+    label: GPT-6.1 Terra (reasoning=low)
     config:
       reasoning_effort: low
 
